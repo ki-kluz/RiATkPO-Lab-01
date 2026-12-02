@@ -1,0 +1,30 @@
+@startuml
+title УЛО · Потоки данных пилотного выпуска
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam ArrowColor #356173
+skinparam componentStyle rectangle
+actor "Пользователь с правами\nсвоей организации" as U
+rectangle "Рабочее место" {
+ component "Браузер" as B
+ artifact "Файлы XLSX / PDF" as F
+}
+rectangle "Площадка УЛО" {
+ component "Приложение УЛО" as A
+ database "База данных УЛО" as D
+ storage "Отдельный носитель\nрезервных копий" as T
+}
+U --> B
+F --> B : импорт каталога (XLSX)
+B --> F : выгрузка отчёта
+B --> A : HTTPS · действия по роли
+A --> B : экран заявки и уведомления
+A --> D : чтение и запись
+D --> T : копия раз в сутки
+note bottom of A
+  Уведомления в интерфейсе показывает приложение.
+  Доставка по электронной почте (ФТ-12.2)
+  в контур не входит: сервис и протокол
+  в материалах не заданы.
+end note
+@enduml
