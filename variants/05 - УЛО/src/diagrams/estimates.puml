@@ -1,0 +1,19 @@
+@startuml
+title УЛО · Оценки трёх ограничений
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+rectangle "НФТ-3\nПиковая нагрузка" as Load
+rectangle "НФТ-6\nЛимит и срок" as Limit
+rectangle "НФТ-14\nHTTPS" as Https
+rectangle "Все функции\n138 FP" as All
+rectangle "Пять связанных функций\n27 FP" as Five
+rectangle "13 SP" as S13
+rectangle "3 SP" as S3
+All <-- Load : охват
+All <-- Https : охват
+Five <-- Limit : охват
+Load --> S13 : трудоёмкость
+Limit --> S13 : трудоёмкость
+Https --> S3 : трудоёмкость
+@enduml
